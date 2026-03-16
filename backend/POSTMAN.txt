@@ -1,0 +1,118 @@
+#### TESTER AVEC POSTMAN ######
+## 1️⃣ Tester la connexion et récupérer le JWT
+
+**Endpoint** :
+```
+POST http://127.0.0.1:8085/api/auth/login
+```
+**Body (JSON)** :
+Pour un utilisateur ADMIN :
+```json
+{
+    "username": "admin",
+    "password": "password"
+}
+```
+Pour un utilisateur USER :
+```json
+{
+    "username": "user1",
+    "password": "password"
+}
+```
+**Résultat attendu** :
+* Tu devrais recevoir un objet JSON contenant :
+```json
+{
+    "role": "ADMIN",
+    "service": "Informatique",
+    "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc1NTA5MTU3NSwiZXhwIjoxNzU1MDk1MTc1fQ._2SllNpCMWQVezzcb0eL9DgtmwMMHKjayquR_65h11k",
+    "message": "Connexion réussie",
+    "prenom": "Abdoulaye",
+    "nom": "DIALLO",
+    "refreshToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc1NTA5MTU3NSwiZXhwIjoxNzU1Njk2Mzc1fQ.X8LGfQu_JtAtlol7Y-kYK1zwfxIAfbjlQPI0PfjoY1g",
+    "username": "admin"
+}
+```
+---
+## 2️⃣ Tester un endpoint ADMIN protégé
+**Endpoint** :
+```
+GET http://127.0.0.1:8085/api/admin/users
+```
+**Headers** :
+```
+Authorization: Bearer <accessToken>
+EXEMPLE: Authorization: Bearer <eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc1NTA5MTU3NSwiZXhwIjoxNzU1MDk1MTc1fQ._2SllNpCMWQVezzcb0eL9DgtmwMMHKjayquR_65h11k>
+```
+Remplace `<accessToken>` par le token récupéré à l’étape 1.
+**Résultat attendu** :
+* Si le token appartient à un **ADMIN** → status `200 OK` et liste des utilisateurs.
+* Si le token appartient à un **USER** → status `403 Forbidden`.
+
+---
+
+## 3️⃣ Tester un endpoint USER ou commun
+
+**Endpoint** :
+
+```
+GET http://127.0.0.1:8085/api/user/profile
+```
+
+**Headers** :
+
+```
+Authorization: Bearer <accessToken>
+```
+
+**Résultat attendu** :
+
+* Pour **ADMIN ou USER** → status `200 OK` et info du profil.
+* Pour un token invalide ou absent → status `401 Unauthorized`.
+
+### DECONNECTION
+endpoint: 127.0.0.1:8085/api/admin/users/logout
+Authorization: Bearer <eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc1NTA5MTU3NSwiZXhwIjoxNzU1MDk1MTc1fQ._2SllNpCMWQVezzcb0eL9DgtmwMMHKjayquR_65h11k>
+```
+NB: C'est l'accessToken valide (de l'utlisateur acteullement connecté) qu'il faut utiliser
+---
+
+## 4️⃣ Conseils pratiques
+
+1. Toujours utiliser **Bearer token** dans le header Authorization.
+2. Vérifie que le rôle dans la base de données correspond exactement à `"ADMIN"` ou `"USER"` (majuscule/minuscule).
+3. Si tu reçois toujours `403` pour un ADMIN :
+
+
+
+#######################################################################
+2️⃣ Utilisation avec Postman
+
+    Méthode : POST
+
+    URL : http://localhost:8085/api/refresh-token
+
+    Body (JSON) :
+
+{
+  "refreshToken": "VOTRE_REFRESH_TOKEN_ICI"
+}
+
+    Réponse attendue (200 OK) :
+
+{
+  "accessToken": "nouveau_access_token",
+  "username": "johndoe",
+  "role": "ADMIN",
+  "prenom": "John",
+  "nom": "Doe",
+  "service": "IT"
+}
+
+    Si le token est invalide ou supprimé (après logout) :
+
+{
+  "error": "Refresh token invalide ou expiré"
+}
+

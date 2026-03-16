@@ -1,0 +1,80 @@
+{
+  "info": {
+    "name": "SpringBoot CRUD PAYS",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Lister tous les pays",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}"
+      }
+    },
+    {
+      "name": "Ajouter un pays",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomPays\": \"Sénégal\",\n  \"codePays\": \"SN\",\n  \"nationalite\": \"Sénégalaise\",\n  \"continent\": \"Afrique\",\n  \"zoneImmigration\": \"Zone UEMOA\"\n}"
+        },
+        "url": "{{base_url}}"
+      }
+    },
+    {
+      "name": "Rechercher par mot-clé",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/search?keyword=afrique"
+      }
+    },
+    {
+      "name": "Modifier un pays",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomPays\": \"Mali\",\n  \"codePays\": \"ML\",\n  \"nationalite\": \"Malienne\",\n  \"continent\": \"Afrique\",\n  \"zoneImmigration\": \"Zone UEMOA\"\n}"
+        },
+        "url": "{{base_url}}/1"
+      }
+    },
+    {
+      "name": "Supprimer un pays",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/1"
+      }
+    },
+    {
+      "name": "Suppression multiple",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[2,3,4]"
+        },
+        "url": "{{base_url}}/delete-multiple"
+      }
+    }
+  ]
+}

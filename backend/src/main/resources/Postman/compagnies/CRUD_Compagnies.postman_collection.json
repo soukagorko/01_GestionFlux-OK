@@ -1,0 +1,106 @@
+{
+  "info": {
+    "_postman_id": "f3c1f09e-cc83-4e7a-9248-80d90c0cf880",
+    "name": "CRUD Compagnies",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "gpt5"
+  },
+  "item": [
+    {
+      "name": "Get all compagnies",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}",
+          "host": ["{{base_url}}"]
+        }
+      }
+    },
+    {
+      "name": "Add new compagnie",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomCompagnie\": \"Air Sénégal\",\n  \"sigleCompagnie\": \"SEN\",\n  \"nationaliteCompagnie\": \"Sénégalaise\",\n  \"descCompagnie\": \"Compagnie nationale du Sénégal\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}",
+          "host": ["{{base_url}}"]
+        }
+      }
+    },
+    {
+      "name": "Update compagnie",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomCompagnie\": \"Air Sénégal SA\",\n  \"sigleCompagnie\": \"SEN\",\n  \"nationaliteCompagnie\": \"Sénégalaise\",\n  \"descCompagnie\": \"Mise à jour\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/1",
+          "host": ["{{base_url}}"],
+          "path": ["1"]
+        }
+      }
+    },
+    {
+      "name": "Delete compagnie by ID",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/1",
+          "host": ["{{base_url}}"],
+          "path": ["1"]
+        }
+      }
+    },
+    {
+      "name": "Delete multiple compagnies",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "[1, 2, 3]"
+        },
+        "url": {
+          "raw": "{{base_url}}/delete-multiple",
+          "host": ["{{base_url}}"],
+          "path": ["delete-multiple"]
+        }
+      }
+    },
+    {
+      "name": "Search compagnies (keyword)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/search?keyword=sénégal",
+          "host": ["{{base_url}}"],
+          "path": ["search"],
+          "query": [{ "key": "keyword", "value": "sénégal" }]
+        }
+      }
+    },
+    {
+      "name": "Filter by nationalité",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/filter?nationalite=Sénégalaise",
+          "host": ["{{base_url}}"],
+          "path": ["filter"],
+          "query": [{ "key": "nationalite", "value": "Sénégalaise" }]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+http://localhost:8085/api/auth/register
+
+{
+  "prenom": "Abdoulaye",
+  "nom": "Diallo",
+  "contact": "771234567",
+  "role": "ADMIN",
+  "serviceId": 1,
+  "username": "admin",
+  "password": "password"
+}

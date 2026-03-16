@@ -1,0 +1,36 @@
+npm create vite@latest react-app-demo -- --template react-ts
+npm create vite@latest frontend-Typescript-demo -- --template react-ts
+
+npm install axios react-icons react-toastify bootstrap
+
+npm install axios jquery datatables.net datatables.net-bs5 react-icons react-toastify bootstrap
+
+npm install xlsx file-saver jspdf jspdf-autotable
+
+npm install @radix-ui/react-accordion
+
+npm install tailwindcss-animate
+
+npm install -D postcss autoprefixer
+
+npm install -D tailwindcss
+
+npm install lucide-react recharts
+
+npm install sonner
+
+npm install @tanstack/react-query
+
+npm install lucide-react
+
+npm install recharts
+
+npm install jspdf jspdf-autotable
+
+npm install chart.js react-chartjs-2
+
+npm install qrcode.react
+
+npm install jquery datatables.net datatables.net-bs5 bootstrap chart.js react-chartjs-2 sweetalert2
+
+npm install react-signature-canvas

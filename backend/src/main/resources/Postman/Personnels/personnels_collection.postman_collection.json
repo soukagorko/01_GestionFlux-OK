@@ -1,0 +1,159 @@
+{
+  "info": {
+    "_postman_id": "9f2c9b7d-1234-4b21-9abc-collection01",
+    "name": "CRUD_PERSONNELS_API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+
+    {
+      "name": "1️⃣ CREATE Personnel (JSON)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "{{base_url}}/api/personnels",
+          "host": ["{{base_url}}"],
+          "path": ["api", "personnels"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"matriculePersonnel\": \"MAT-001\",\n  \"prenomPersonnel\": \"Abdoulaye\",\n  \"nomPersonnel\": \"Diallo\",\n  \"contactPersonnel\": \"770000000\",\n  \"emailPersonnel\": \"abd.diallo@mail.com\",\n  \"service\": { \"id\": {{service_id}} },\n  \"serviceParent\": \"DSI\",\n  \"sigleServiceParent\": \"DSI\",\n  \"direction\": { \"id\": {{direction_id}} },\n  \"dateArrivee\": \"2024-01\",\n  \"active\": true\n}"
+        }
+      }
+    },
+
+    {
+      "name": "2️⃣ CREATE Personnel + Photo (Multipart)",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/api/personnels/upload",
+          "host": ["{{base_url}}"],
+          "path": ["api", "personnels", "upload"]
+        },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "personnel",
+              "type": "text",
+              "value": "{\n  \"matriculePersonnel\": \"MAT-002\",\n  \"prenomPersonnel\": \"Aminata\",\n  \"nomPersonnel\": \"Ba\",\n  \"service\": { \"id\": {{service_id}} },\n  \"direction\": { \"id\": {{direction_id}} },\n  \"dateArrivee\": \"2024-02\",\n  \"active\": true\n}"
+            },
+            {
+              "key": "photo",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        }
+      }
+    },
+
+    {
+      "name": "3️⃣ GET ALL Personnels",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/personnels",
+          "host": ["{{base_url}}"],
+          "path": ["api", "personnels"]
+        }
+      }
+    },
+
+    {
+      "name": "4️⃣ GET Personnel BY ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/personnels/{{personnel_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "personnels", "{{personnel_id}}"]
+        }
+      }
+    },
+
+    {
+      "name": "5️⃣ GET BY SERVICE",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/personnels/service/{{service_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "personnels", "service", "{{service_id}}"]
+        }
+      }
+    },
+
+    {
+      "name": "6️⃣ GET BY SERVICE PARENT",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/personnels/service-parent/DSI",
+          "host": ["{{base_url}}"],
+          "path": ["api", "personnels", "service-parent", "DSI"]
+        }
+      }
+    },
+
+    {
+      "name": "7️⃣ GET BY DIRECTION",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/personnels/direction/{{direction_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "personnels", "direction", "{{direction_id}}"]
+        }
+      }
+    },
+
+    {
+      "name": "8️⃣ SEARCH (service + active)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/personnels/search?serviceId={{service_id}}&active=true",
+          "host": ["{{base_url}}"],
+          "path": ["api", "personnels", "search"],
+          "query": [
+            { "key": "serviceId", "value": "{{service_id}}" },
+            { "key": "active", "value": "true" }
+          ]
+        }
+      }
+    },
+
+    {
+      "name": "9️⃣ UPDATE Personnel",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "{{base_url}}/api/personnels/{{personnel_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "personnels", "{{personnel_id}}"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prenomPersonnel\": \"Abdoulaye\",\n  \"nomPersonnel\": \"Diallo UPDATED\",\n  \"active\": false\n}"
+        }
+      }
+    },
+
+    {
+      "name": "🔟 DELETE Personnel",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{base_url}}/api/personnels/{{personnel_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "personnels", "{{personnel_id}}"]
+        }
+      }
+    }
+
+  ]
+}

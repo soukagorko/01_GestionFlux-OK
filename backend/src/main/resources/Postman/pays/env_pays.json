@@ -1,0 +1,11 @@
+{
+  "id": "pays_env_001",
+  "name": "SpringBoot_Pays_Env",
+  "values": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8085/api/pays",
+      "type": "default"
+    }
+  ]
+}

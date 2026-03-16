@@ -1,0 +1,23 @@
+############## CREATE #################
+POST http://localhost:8085/api/flux?userId=1
+
+{
+  "dateFlux": "2025-01-02T08:30:00",
+  "nomCompagnie": "AIR FRANCE",
+  "nomVol": "AF123",
+  "zone": "ZONE A",
+  "nbrePaxSn": 45,
+  "nbrePaxAutre": 20,
+  "periode": "MATIN"
+}
+
+########## RECHERCHE GLOBALE ############3
+GET http://localhost:8085/api/flux/search?keyword=air
+
+########### SUPPRESSION MULTI-LIGNES ###############
+DELETE http://localhost:8085/api/flux
+
+
+########### TOTAL PAR PERIODE  #################
+GET http://localhost:8085/api/flux/stats/periode
+

@@ -1,0 +1,275 @@
+
+
+
+
+############################## FRONTEND USER CHANGE PASSWORD ######################
+Merci de me fusionner ces deux fichiers en un seul fichier.
+NB: 
+- Je veux adapter le meme design que celui du fichier UserChangePassword copy.jsx,
+- Inserer tout le controle de securité et de validation de forme du fichier UserChangePassword.jsx,
+- Recuperer et afficher le username de l'utilisateur connecté dans le formulaire en readonly,
+- Apres changement de password reussie, se deconnecter et se rediriger vers la page de connexion Login.jsx,
+- En cas d'echec, rester sur la meme page avec un message de warning,
+- Enpoint: localhost:8085/api/auth/users/change-password,
+- Endpoint (recuperation user connecté): localhost:8085/api/me
+
+
+
+Je veux maintenant afficher:
+1) toutes donnees de la table flux (par dateFlux plus recente) pour les utilisateurs avec role='ADMIN'
+2) toutes donnees de la table flux (par dateFlux plus recente) pour les utilisateurs avec role='SUPERVISEUR', enregistrées par son service (c'est a dire lorsque users.service_id == flux.users.service_id)
+
+
+Je veux reprendre a partir d'ici. merci d'oublier les requetes en dessous.
+Et apres me fournir le code source du backend (dabord) pour afficher toutes donnees de la table flux ordonnée par dateFlux plus recente. 
+NB: 
+- Afficher les donnees DATE FLUX, VOL (code_vol de la table vols), COMPAGNIE(flux.vols.compagnies.nom_compagnie) ZONE, PAX SN, PAX AUTRE, PERIODE, PRENOM-NOM( de l'utilisateur qui a enregistré le flux), NOM SERVICE - SIGLE SERVICE (nom service et sigle_service du service de l'utilisateur qui a enregistré le flux)
+- service_id et user_id et vol_id sont des cles etrangeres des la table services et users avec la table flux
+- la table vols (id, codeVol, compagnie_id,...) est en relation avec la table compagnies(id, nom_compagnie, sigle_compagnie) par la clé étrangere compagnie_id 
+- table flux(id, dateFlux(format = "yyyy-MM-dd'T'HH:mm:ss"), vol_id, zone('ARRIVEE', 'DEPART', 'TRANSIT'), nbrePaxSn, nbrePaxAutre, periode ('MATIN', 'APRES MIDI'), user_id, createdAt, updateAt). Pas de Class Enum
+- Users(id, prenom, nom, contact, username,...),
+- Services(id, nom_service, sigle_service,....)
+- Endpoint roles: localhost:8085/api/roles,
+- Endpoint services: localhost:8085/api/services,
+- Endpoint vols: localhost:8085/api/vols,
+- Endpoint compagnies: localhost:8085/api/compagnies,
+
+// Entite flux
+@Entity
+@Table(name = "flux")
+public class Flux {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @NotNull
+    @Column(nullable = false)
+    private LocalDateTime dateFlux;
+
+    @ManyToOne
+    @JoinColumn(name = "volId", nullable = false)
+    private Vol vol;
+
+    @Min(0)
+    private Integer nbrePaxSn = 0;
+
+    @Min(0)
+    private Integer nbrePaxAutre = 0;
+
+    @Column(name = "periode", nullable = true, length = 20)
+    private String periode = "NON RENSEIGNE";
+
+    @Column(name = "zone", nullable = false, length = 50)
+    private String zone;
+
+    @ManyToOne
+    @JoinColumn(name = "userId", nullable = false)
+    private User user;
+
+    @CreationTimestamp
+    @Column(updatable = false)
+    private LocalDateTime createdAt;
+
+    @CreationTimestamp
+    @Column(updatable = true)
+    private LocalDateTime updateAt;
+}
+
+// ###################################################  DESACTIVATION BUTON SUPPRIMER FLUX LORS QUE dateFlux > 30MN   ########################################
+En se basant sur la table flux(id, dateFlux(format = "yyyy-MM-dd'T'HH:mm:ss"), vol_id, zone('ARRIVEE', 'DEPART', 'TRANSIT'), nbrePaxSn, nbrePaxAutre, periode ('MATIN', 'APRES MIDI'), user_id, createdAt, updateAt)
+Sans casser le design du fichier UserFlux.tsx ci-dessous, je veux y ajouter une desactivation 
+C'est a l'impossibilité de supprimer une donnees de la table flux lorsque dateFlux > dateFlux + 30mn
+
+C'est a dire impossible de supprimer une ligne de la table flux lors que periode='MATIN' et dateFlux > dateFlux + 31mn
+Ou encore impossible de supprimer une ligne de la table flux lors que periode='APRES MIDI' et dateFlux > dateFlux + 31mn
+
+// ###################################################  DESACTIVATION BUTON SUPPRIMER FLUX LORS QUE dateFlux > 30MN   ########################################
+En se basant sur la table flux(id, dateFlux(format = "yyyy-MM-dd'T'HH:mm:ss"), vol_id, zone('ARRIVEE', 'DEPART', 'TRANSIT'), nbrePaxSn, nbrePaxAutre, periode ('MATIN', 'APRES MIDI'), user_id, createdAt, updateAt)
+- periode='MATIN' correspond a dateFlux comprise entre 00h 00mn - 12 h 00mn,
+- periode='APRES MIDI' correspond a dateFlux comprise entre 12h 01mn - 23 h 59mn
+Sans casser le design du fichier UserFlux.tsx ci-dessous, je veux y ajouter une desactivation 
+la possibilite de supprimer une donnees de la table flux lorsque la periode est depassé de 30 minutes
+C'est a dire impossible de supprimer une ligne de la table flux lors que periode='MATIN' et dateFlux > dateFlux + 31mn
+Ou encore impossible de supprimer une ligne de la table flux lors que periode='APRES MIDI' et dateFlux > dateFlux + 31mn
+
+
+#########################################  OLD  #################################
+############################## REGISTER AND LOGIN BACKEND  #####################################
+Vous etes un developpeur senior en fullstack (spring boot et react vite js)
+Je veux modifier mon Entité User qui me servait d'inscription et d'authentification des utilisateurs avec spring boot. Pour cela, avec l'Entité User, je veux:
+- Supprimer l'attribut email,
+- Ajouter les attributs password_last_changed (datetime), force_password_change (boolean) et service_id (une clé etrqngere de la table services, cette derniere est en realation avec la table users)
+- Mettre a jour l'authentification et l'inscription de nouvels utilisateurs de maniere securisé,
+- Me renvoyer un test par postman
+- Future Table users(id, prenom, nom, contact, role, service_id, username, password,  active, password_last_changed(datetime:current_timestamp()), force_password_change(tinyint(1)))
+NB: Ajouter le critere active = true (1), pour accepter l'ahthentification. En cas active = false (0), envoyer un message "Compte désactivé, veillez contacter l'administrateur"
+
+############################## REGISTER AND LOGIN FONTEND  #####################################
+Je veux passer au frontend, pour modifier et ou ameliorer certaines pages, afin de les adapter au backend. 
+En se basant aux fichier forntend ci-dessous, merci:
+1) Modifier la pages/Register.jsx et de l'adapter au backend:
+ - Dans le formulaire Register.jsx,
+ - Dans le formulaire, l'attribut role est recuperé par option select du nom_role depuis la table roles(localhost:8085/api/roles),
+ - Dans le formulaire, l'attribut service_id(clé étrangers de la table services) est recuperé par option select (en afficher dans le select les nom_service depuis la table services: localhost:8085/api/services) ,
+- Supprimer l'attribut email,
+- Ajouter un password confirm
+- Ajouter un messade d'alerte en cas de succes ou d'echec,
+- Se rediger vers la page Login.jsx en cas de succes
+- Actuelle Table users(id, prenom, nom, contact, role, service_id, username, password,  active, password_last_changed(datetime:current_timestamp()), force_password_change(tinyint(1)))
+
+################# LOGIN ####################
+Maintenat je veux ameliorer l'authentification coté pour l'adapter au backend, en corrigeant si necessaire certains fichiers du frontend
+- authentification acceptée si l'attribut active=1 et l'attribut force_password_change=1, en plus de username et password correctes,
+- Indiquer a l'utilisateur "Compte désactivé; veuillez contacter l'administrateur si l'attribut active=0, par un message warning
+- Indiquer a l'utilisateur "Mot de passe expiré, merci de le changer pour continuer" si l'attribut force_password_change=0, par un message warning, et lui rediriger vers le formulaire UserChangePassword.jsx
+
+
+############################ ADMIN CRUD  USERS #########################
+Je veux maintenant un changement de password par l'ADMIN (role='ADMIN") cote backend et frontend
+Pour cela, l'ADMIN accede a la page liste Utilisateurs (accessible uniquement a l'ADMIN) ou est afficher tous les utilisateurs avec les boutons:
+- Editer: pour modifier les attributs prenom, nom, adresse, contact, username,
+- Admin Change Password: qui suite a un clic, affiche un formulaire avec un champ Username (en readonly), deux champs Password et Confirm Password,
+- Un message d'alertes et une redirection vers la page Login.jsx en cas de success.
+- Un message warning et rester sur la meme page en cas d'echec
+
+
+# ##########################  ADMIN CHANGE PASSWORD ###########################
+Je veux maintenant le CRUD users cote backend, en utilisant par exemple UserController.
+Pour cela, l'ADMIN accede a la page liste Utilisateurs (accessible uniquement a l'ADMIN(role='ADMIN")) ou est afficher tous les utilisateurs avec les boutons:
+1) Possibilite de modifier tous les attribut de la table users sauf l'attribut password,
+2) Possibilite de modifier l'attribut password 
+Editer: pour modifier les attributs prenom, nom, adresse, contact, username,
+- Admin Change Password: qui suite a un clic, affiche un formulaire avec un champ Username (en readonly), deux champs Password et Confirm Password,
+- Un message d'alertes et une redirection vers la page Login.jsx en cas de success.
+- Un message warning et rester sur la meme page en cas d'echec
+
+####################### CRUD FLUX BACKEND  #########################
+Vous etes un developpeur senior fullstack Spring boot et react, vite, js,
+En se basant sur l'entité Flux, merci de me proposer un code source avec spring boot (le backend), pour faire le CRUD de la 
+table flux(id, dateFlux(format = "yyyy-MM-dd'T'HH:mm:ss"), nomVol, codeVol, zone('ARRIVEE', 'DEPART', 'TRANSIT'), nbrePaxSn, nbrePaxAutre, periode ('MATIN', 'APRES MIDI'), user_id, createdAt, updateAt). Pas de Class Enum
+NB: 
+ - Pour faire le CRUD:
+   . l'attribut user_id (clé étrangere dans la table flux) correspond a l'id de l'utilisateur connecté ; 
+   . l'attribut 'codeVol' correspondant a l'attribut 'codeVol' de la table vols deja renseignée dans la base de donnees affichée par ordre alphabetique les codeVol (localhost:8085/api/vols).
+   . l'attribut 'nomVol' correspondant a l'attribut 'nomVol' de la table vols deja renseignée dans la base de donnees affichée par ordre alphabetique les nomVol (localhost:8085/api/vols).
+ - Prevoir une recherche avec sur tous les attributs de la table flux,
+ - Une suppression multi ligne,
+ - Le total (nbrePaxSn + nbrePaxAutre) par periode,
+ - Le total (nbrePaxSn + nbrePaxAutre) par zone,
+ - Le total (nbrePaxSn + nbrePaxAutre) par dateFlux,
+ - Le total (nbrePaxSn + nbrePaxAutre) par nomVol,
+ Le total (nbrePaxSn + nbrePaxAutre) par codeVol,
+ - Le total (nbrePaxSn + nbrePaxAutre) par user_id,
+ - Utiliser Mysql sur windows sans docker compose pour le moment
+ - Prevoir aussi un test par Postman (Collection et Environnement)
+NB: 
+- Endpoint Flux : localhost:8085/api/flux
+- Endpoint Vols : localhost:8085/api/vols,
+ La table users est liéé avec la table flux par la clé étrangere userId
+- Pas de Class Enum
+
+
+
+######################## CRUD FLUX FRONTEND 1 #########################
+Vous etes un developpeur senior fullstack Spring boot et react, vite, js,
+En se basant sur l'entité Flux et les fichiers frontend ci-dessus, merci de me proposer un code source avec react, vite et js pour faire le CRUD de la 
+table flux(id, dateFlux(format = "yyyy-MM-dd'T'HH:mm:ss"), nomCompagnie, nomVol, zone, nbrePaxSn, nbrePaxAutre, periode ('MATIN', 'APRES MIDI'), user_id, createdAt, updateAt).
+NB: 
+ - Pour faire le CRUD, lors de l'ajout et de la modification:
+   . l'attribut user_id correspond a l'id de l'utilisateur connecté et est affiché dans le formulaire en readonly; 
+   . l'attribut 'nomCompagnie' correspondant a l'attribut 'nomCompagnie' de la table compagnies deja renseignée dans la base de donnees et se recupere par une option select qui affiche par ordre alphabetique les nomCompagnie (localhost:8085/api/compagnies).
+   . l'attribut 'nomVol' correspondant a l'attribut 'nomVol' de la table vols deja renseignée dans la base de donnees et se recupere par une option select qui affiche par ordre alphabetique les nomVol (localhost:8085/api/vols).
+ - Prevoir une recherche avec sur tous les attributs de la table flux,
+ - Une suppression multi ligne,
+ - Le total (nbrePaxSn + nbrePaxAutre) par periode,
+ - Le total (nbrePaxSn + nbrePaxAutre) par zone,
+ - Le total (nbrePaxSn + nbrePaxAutre) par dateFlux,
+ - Le total (nbrePaxSn + nbrePaxAutre) par nomCompagnie,
+ - Le total (nbrePaxSn + nbrePaxAutre) par user_id,
+ - Utiliser Mysql sur windows sans docker compose pour le moment
+ - Prevoir aussi un test par Postman (Collection et Environnement)
+NB: 
+- Endpoint Flux : localhost:8085/api/flux
+- Endpoint Compagnies : localhost:8085/api/compagnies
+- Endpoint Vols : localhost:8085/api/vols,
+- Pas de Class Enum
+
+Pour le frontend, je veux l'adapter aux images ci-dessus:
+- Un formulaire modal pour l'ajout et la modification,
+- Dans le formulaire l'attribut zone pend les valeurs ('ARRIVEE', 'DEPART', 'TRANSIT') en option select,
+- Dans le formulaire l'attribut periode pend les valeurs ('MATIN', 'APRES MIDI') en option select,
+. l'attribut user_id (clé étrangere dans la table flux) correspond a l'id de l'utilisateur connecté et est affiché dans le formulaire en readonly; 
+. l'attribut 'codeVol' correspondant a l'attribut 'codeVol' de la table vols deja renseignée dans la base de donnees affichée en option select, par ordre alphabetique les codeVol (localhost:8085/api/vols).
+. l'attribut 'nomVol' correspondant a l'attribut 'nomVol' de la table vols deja renseignée dans la base de donnees affichée en option select, par ordre alphabetique les nomVol (localhost:8085/api/vols).
+
+######################## CRUD FLUX FRONTEND 2 #########################
+
+En se basant sur la table Flux et les fichiers frontend ci-dessus, merci de me proposer un code source avec react, vite et js pour faire le CRUD de la 
+table flux(id, dateFlux(format = "yyyy-MM-dd'T'HH:mm:ss"), nomCompagnie, nomVol, zone, nbrePaxSn, nbrePaxAutre, periode ('MATIN', 'APRES MIDI'), user_id, createdAt, updateAt).
+NB: 
+ - Pour faire le CRUD, lors de l'ajout et de la modification:
+   . l'attribut user_id correspond a l'id de l'utilisateur connecté et est affiché dans le formulaire en readonly; 
+   . l'attribut 'nomCompagnie' correspondant a l'attribut 'nomCompagnie' de la table compagnies deja renseignée dans la base de donnees et se recupere par une option select qui affiche par ordre alphabetique les nomCompagnie (localhost:8085/api/compagnies).
+   . l'attribut 'nomVol' correspondant a l'attribut 'nomVol' de la table vols deja renseignée dans la base de donnees et se recupere par une option select qui affiche par ordre alphabetique les nomVol (localhost:8085/api/vols).
+ - Prevoir une recherche avec sur tous les attributs de la table flux,
+ - Une suppression multi ligne,
+ - Le total (nbrePaxSn + nbrePaxAutre) par periode,
+ - Le total (nbrePaxSn + nbrePaxAutre) par zone,
+ - Le total (nbrePaxSn + nbrePaxAutre) par dateFlux,
+ - Le total (nbrePaxSn + nbrePaxAutre) par nomCompagnie,
+ - Le total (nbrePaxSn + nbrePaxAutre) par user_id,
+ - Utiliser Mysql sur windows sans docker compose pour le moment
+ - Prevoir aussi un test par Postman (Collection et Environnement)
+NB: 
+- Endpoint Flux : localhost:8085/api/flux
+- Endpoint Compagnies : localhost:8085/api/compagnies
+- Endpoint Vols : localhost:8085/api/vols,
+- Pas de Class Enum
+
+Pour le frontend, je veux l'adapter aux images ci-dessus:
+- Un formulaire modal pour l'ajout et la modification,
+- Dans le formulaire l'attribut zone pend les valeurs ('ARRIVEE', 'DEPART', 'TRANSIT') en option select,
+- Dans le formulaire l'attribut periode pend les valeurs ('MATIN', 'APRES MIDI') en option select,
+. l'attribut user_id (clé étrangere dans la table flux) correspond a l'id de l'utilisateur connecté et est affiché dans le formulaire en readonly; 
+. l'attribut 'codeVol' correspondant a l'attribut 'codeVol' de la table vols deja renseignée dans la base de donnees affichée en option select, par ordre alphabetique les codeVol (localhost:8085/api/vols).
+. l'attribut 'nomVol' correspondant a l'attribut 'nomVol' de la table vols deja renseignée dans la base de donnees
+- Dans le formulaire l'attribut nomVol pend les valeurs ('MATIN', 'APRES MIDI') en option select,
+- Un formulaire recherche au dessus du tableau des donnees  identique a la capture C01-recherche.PNG
+
+
+################################## CRUD FLUX FRONTEND 3 ###############################
+
+table flux(id, dateFlux(format = "yyyy-MM-dd'T'HH:mm:ss"), codeVol, nomVol, zone('ARRIVEE', 'DEPART', 'TRANSIT'), nbrePaxSn, nbrePaxAutre, periode ('MATIN', 'APRES MIDI'), user_id, createdAt, updateAt).
+Ajouter un formulaire Ajout Flux (en modal) et Édition Flux (modal):
+- Un formulaire modal pour l'ajout et la modification,
+- l'attribut user_id (clé étrangere dans la table flux) correspond a l'id de l'utilisateur connecté et est affiché dans le formulaire en readonly et est en haut du formulaire; 
+- Dans le formulaire l'attribut zone pend les valeurs ('ARRIVEE', 'DEPART', 'TRANSIT') en option select,
+- Dans le formulaire l'attribut periode pend les valeurs ('MATIN', 'APRES MIDI') en option select,
+- l'attribut 'codeVol' correspondant a l'attribut 'codeVol' de la table vols deja renseignée dans la base de donnees affichée en option select, par ordre alphabetique les codeVol (localhost:8085/api/vols).
+- l'attribut 'nomVol' correspondant a l'attribut 'nomVol' de la table vols deja renseignée dans la base de donnees affichée en option select, par ordre alphabetique les nomVol (localhost:8085/api/vols).
+NB: Endpoint: localhost:8085/api/flux (dans FluxController)
+
+######################## RECHERCHE 1 ######################
+######################## RECHERCHER ################
+Je veux ajouter en dessus du tableau des donnees, des champs de recherche par option select basés sur les criteres date_debut, date_fin, zone('ARRIVEE','DEPART', 'TRANSIT'), période('MATIN','APRES MIDI'), nomVol, codeVol:
+Afficher au chargement de la page:
+- le nombre d'enregistrement dans un badge au chargement de la page (par l'utilisateur connecté),
+- le nombre d'element touvé pour le resultat de la recherche, 
+En bas du tableau des donnees afficher dans un badge, au chargement de la page et apres chaque recherche
+-  le toutal Pax SN,
+- Le total Pax Autres,
+- La somme Pax SN + Pax Autres
+En se referant aux fonctions du FluxController suivant
+
+
+######################## RECHERCHER 2 ################
+Maintenant c'est parfait
+Je veux ajouter en dessus du tableau des donnees:
+- le nombre d'enregistrementment dans un badge au chargement de la page,
+- le nombre d'element touvé pour le resultat de la recherche, 
+En bas du tableau des donnees afficher dans un badge, au chargement de la page et apres chaque recherche
+-  le toutal Pax SN,
+- Le total Pax Autres,
+- La somme Pax SN + Pax Autres
+

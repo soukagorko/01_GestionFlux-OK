@@ -1,0 +1,77 @@
+{
+  "info": {
+    "name": "PKFlux API",
+    "_postman_id": "pkflux-collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List/Search Flux (paged)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{localhost:8085/}}{{apiPrefix}}?q=&page=0&size=10&sortBy=dateFlux&direction=desc",
+          "host": ["{{localhost:8085}}"],
+          "path": ["{{api/flux}}"],
+          "query": [
+            { "key": "q", "value": "" },
+            { "key": "page", "value": "0" },
+            { "key": "size", "value": "10" },
+            { "key": "sortBy", "value": "dateFlux" },
+            { "key": "direction", "value": "desc" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Flux by id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}{{apiPrefix}}/1", "host": ["{{baseUrl}}"], "path": ["{{apiPrefix}}","1"] }
+      }
+    },
+    {
+      "name": "Create Flux",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dateFlux\": \"2025-11-18T08:30:00\",\n  \"compagnie\": \"AirTest\",\n  \"vol\": \"AT123\",\n  \"nbrePaxSn\": 12,\n  \"nbrePaxAutre\": 3,\n  \"periode\": \"MATIN\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}{{apiPrefix}}", "host": ["{{baseUrl}}"], "path": ["{{apiPrefix}}"] }
+      }
+    },
+    {
+      "name": "Update Flux (id=1)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dateFlux\": \"2025-11-18T09:00:00\",\n  \"compagnie\": \"AirTestUpdate\",\n  \"vol\": \"AT123U\",\n  \"nbrePaxSn\": 15,\n  \"nbrePaxAutre\": 5,\n  \"periode\": \"APRES MIDI\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}{{apiPrefix}}/1", "host": ["{{baseUrl}}"], "path": ["{{apiPrefix}}","1"] }
+      }
+    },
+    {
+      "name": "Delete Flux by id",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}{{apiPrefix}}/1", "host": ["{{baseUrl}}"], "path": ["{{apiPrefix}}","1"] }
+      }
+    },
+    {
+      "name": "Delete multiple (ids)",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "[2,3]" },
+        "url": { "raw": "{{baseUrl}}{{apiPrefix}}", "host": ["{{baseUrl}}"], "path": ["{{apiPrefix}}"] }
+      }
+    }
+  ]
+}

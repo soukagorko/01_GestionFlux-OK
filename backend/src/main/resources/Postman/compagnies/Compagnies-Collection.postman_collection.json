@@ -1,0 +1,72 @@
+{
+  "info": {
+    "name": "Compagnies API",
+    "_postman_id": "collection-compagnies-1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Compagnie",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomCompagnie\": \"AirTest\",\n  \"sigleCompagnie\": \"AT\",\n  \"nationaliteCompagnie\": \"SENEGAL\",\n  \"descCompagnie\": \"Test de compagnie\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/compagnies", "host": ["{{baseUrl}}"], "path": ["compagnies"] }
+      }
+    },
+    {
+      "name": "List / Search (pageable)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/compagnies?q=air&page=0&size=10&sort=nomCompagnie,asc", "host": ["{{baseUrl}}"], "path": ["compagnies"], "query": [] }
+      }
+    },
+    {
+      "name": "Get by Id",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/compagnies/{{compagnieId}}", "host": ["{{baseUrl}}"], "path": ["compagnies", "{{compagnieId}}"] }
+      }
+    },
+    {
+      "name": "Update (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomCompagnie\": \"AirTest Updated\",\n  \"sigleCompagnie\": \"ATU\",\n  \"nationaliteCompagnie\": \"SENEGAL\",\n  \"descCompagnie\": \"maj complete\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/compagnies/{{compagnieId}}", "host": ["{{baseUrl}}"], "path": ["compagnies", "{{compagnieId}}"] }
+      }
+    },
+    {
+      "name": "Patch (inline edit)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"descCompagnie\": \"changement inline\" }" },
+        "url": { "raw": "{{baseUrl}}/compagnies/{{compagnieId}}", "host": ["{{baseUrl}}"], "path": ["compagnies", "{{compagnieId}}"] }
+      }
+    },
+    {
+      "name": "Delete single",
+      "request": {
+        "method": "DELETE",
+        "url": { "raw": "{{baseUrl}}/compagnies/{{compagnieId}}", "host": ["{{baseUrl}}"], "path": ["compagnies", "{{compagnieId}}"] }
+      }
+    },
+    {
+      "name": "Bulk delete",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "[1,2,3]" },
+        "url": { "raw": "{{baseUrl}}/compagnies/bulk-delete", "host": ["{{baseUrl}}"], "path": ["compagnies","bulk-delete"] }
+      }
+    }
+  ]
+}
